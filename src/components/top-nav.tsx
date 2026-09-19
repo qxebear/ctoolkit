@@ -3,9 +3,11 @@ import { Link } from "react-router-dom";
 import { Icon } from "./icon";
 import { IconButton } from "./button";
 import { SearchBox } from "./search-box";
-import { CommandPalette, useCommandPalette } from "./command-palette";
+import { CommandPalette } from "./command-palette";
+import { useCommandPalette } from "@/lib/use-command-palette";
 import { CustomizePanel } from "./customize-panel";
-import { useTheme, ColorMode } from "@/theme/theme-context";
+import { useTheme } from "@/theme/theme-store";
+import { ColorMode } from "@/theme/theme-types";
 
 export function TopNav({
   onMenuClick,
@@ -19,7 +21,7 @@ export function TopNav({
   const theme = useTheme();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface/85 backdrop-blur-md">
+    <header className="border-outline-variant bg-surface/85 sticky top-0 z-40 border-b backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
         {showMenuButton ? (
           <IconButton
@@ -30,20 +32,20 @@ export function TopNav({
           />
         ) : null}
 
-        <Link to="/" className="flex items-center gap-2 shrink-0">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-on-primary">
+        <Link to="/" className="flex shrink-0 items-center gap-2">
+          <span className="bg-primary text-on-primary flex h-9 w-9 items-center justify-center rounded-xl">
             <Icon name="handyman" size={20} />
           </span>
-          <span className="text-lg font-semibold tracking-tight text-on-surface hidden sm:inline">
+          <span className="text-on-surface hidden text-lg font-semibold tracking-tight sm:inline">
             cToolKit
           </span>
         </Link>
 
-        <div className="flex-1 flex justify-center px-2">
+        <div className="flex flex-1 justify-center px-2">
           <SearchBox onOpen={() => palette.setOpen(true)} />
         </div>
 
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex shrink-0 items-center gap-1">
           <IconButton
             icon={theme.resolvedDark ? "light_mode" : "dark_mode"}
             label="Toggle theme"
@@ -61,10 +63,12 @@ export function TopNav({
         </div>
       </div>
 
-      <CommandPalette
-        open={palette.open}
-        onClose={() => palette.setOpen(false)}
-      />
+      {palette.open ? (
+        <CommandPalette
+          open={palette.open}
+          onClose={() => palette.setOpen(false)}
+        />
+      ) : null}
       <CustomizePanel
         open={customizeOpen}
         onClose={() => setCustomizeOpen(false)}

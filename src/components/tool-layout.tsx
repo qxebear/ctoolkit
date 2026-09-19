@@ -12,37 +12,37 @@ export function ToolLayout({
   children: ReactNode;
 }): React.JSX.Element {
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 animate-rise-in">
+    <div className="animate-rise-in mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <header className="mb-6 flex items-start gap-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-container text-on-primary-container">
+        <div className="bg-primary-container text-on-primary-container flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl">
           <Icon name={tool.icon} size={28} />
         </div>
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+          <h1 className="text-on-surface text-2xl font-semibold tracking-tight sm:text-3xl">
             {tool.name}
           </h1>
-          <p className="mt-1 text-on-surface-variant max-w-2xl">
+          <p className="text-on-surface-variant mt-1 max-w-2xl">
             {tool.longDescription}
           </p>
         </div>
       </header>
 
-      <Surface tone="low" className="p-4 sm:p-6 border border-outline-variant">
+      <Surface tone="low" className="border-outline-variant border p-4 sm:p-6">
         {children}
       </Surface>
 
       <section className="mt-10 grid gap-8 sm:grid-cols-2">
         <div>
-          <h2 className="text-lg font-semibold mb-3 text-on-surface">
+          <h2 className="text-on-surface mb-3 text-lg font-semibold">
             How to use
           </h2>
           <ol className="space-y-2.5">
             {tool.howToUse.map((step, i) => (
               <li
                 key={i}
-                className="flex gap-3 text-sm text-on-surface-variant"
+                className="text-on-surface-variant flex gap-3 text-sm"
               >
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">
+                <span className="bg-secondary-container text-on-secondary-container flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
                   {i + 1}
                 </span>
                 <span className="pt-0.5">{step}</span>
@@ -51,19 +51,19 @@ export function ToolLayout({
           </ol>
         </div>
         <div>
-          <h2 className="text-lg font-semibold mb-3 text-on-surface">
+          <h2 className="text-on-surface mb-3 text-lg font-semibold">
             Features
           </h2>
           <ul className="space-y-2.5">
             {tool.features.map((feature, i) => (
               <li
                 key={i}
-                className="flex gap-3 text-sm text-on-surface-variant"
+                className="text-on-surface-variant flex gap-3 text-sm"
               >
                 <Icon
                   name="check_circle"
                   size={18}
-                  className="shrink-0 mt-0.5 text-primary"
+                  className="text-primary mt-0.5 shrink-0"
                 />
                 <span>{feature}</span>
               </li>
@@ -74,12 +74,12 @@ export function ToolLayout({
 
       {tool.faqs.length > 0 ? (
         <section className="mt-10">
-          <h2 className="text-lg font-semibold mb-2 text-on-surface">
+          <h2 className="text-on-surface mb-2 text-lg font-semibold">
             Frequently asked questions
           </h2>
           <Surface
             tone="low"
-            className="px-4 sm:px-6 border border-outline-variant divide-y divide-outline-variant"
+            className="border-outline-variant divide-outline-variant divide-y border px-4 sm:px-6"
           >
             {tool.faqs.map((faq, i) => (
               <Collapsible key={i} title={faq.question}>

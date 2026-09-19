@@ -93,34 +93,34 @@ export function PasswordGenerator(): React.JSX.Element {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center gap-3 rounded-md border border-outline-variant bg-surface-container-low px-4 py-4">
-        <code className="flex-1 truncate text-lg font-mono text-on-surface">
+      <div className="border-outline-variant bg-surface-container-low flex items-center gap-3 rounded-md border px-4 py-4">
+        <code className="text-on-surface flex-1 truncate font-mono text-lg">
           {password || "—"}
         </code>
         <CopyButton getText={() => password} />
       </div>
 
       <div className="flex flex-col gap-1">
-        <div className="h-2 w-full overflow-hidden rounded-full bg-surface-container-highest">
+        <div className="bg-surface-container-highest h-2 w-full overflow-hidden rounded-full">
           <div
             className={`h-full rounded-full transition-all duration-300 ${strengthColor}`}
             style={{ width: `${strengthPct}%` }}
           />
         </div>
-        <span className="text-xs text-on-surface-variant">
+        <span className="text-on-surface-variant text-xs">
           {strength} · ~{bits} bits of entropy
         </span>
       </div>
 
-      <label className="flex items-center gap-3 text-sm text-on-surface-variant">
-        Length: <span className="font-medium text-on-surface">{length}</span>
+      <label className="text-on-surface-variant flex items-center gap-3 text-sm">
+        Length: <span className="text-on-surface font-medium">{length}</span>
         <input
           type="range"
           min={4}
           max={64}
           value={length}
           onChange={(e) => setLength(Number(e.target.value))}
-          className="flex-1 accent-primary"
+          className="accent-primary flex-1"
         />
         <TextField
           type="number"
@@ -133,20 +133,20 @@ export function PasswordGenerator(): React.JSX.Element {
       </label>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <label className="flex items-center gap-2 text-sm text-on-surface-variant">
+        <label className="text-on-surface-variant flex items-center gap-2 text-sm">
           <Switch checked={lower} onChange={setLower} label="Lowercase" /> a-z
         </label>
-        <label className="flex items-center gap-2 text-sm text-on-surface-variant">
+        <label className="text-on-surface-variant flex items-center gap-2 text-sm">
           <Switch checked={upper} onChange={setUpper} label="Uppercase" /> A-Z
         </label>
-        <label className="flex items-center gap-2 text-sm text-on-surface-variant">
+        <label className="text-on-surface-variant flex items-center gap-2 text-sm">
           <Switch checked={digits} onChange={setDigits} label="Digits" /> 0-9
         </label>
-        <label className="flex items-center gap-2 text-sm text-on-surface-variant">
+        <label className="text-on-surface-variant flex items-center gap-2 text-sm">
           <Switch checked={symbols} onChange={setSymbols} label="Symbols" /> !@#
         </label>
       </div>
-      <label className="flex items-center gap-2 text-sm text-on-surface-variant">
+      <label className="text-on-surface-variant flex items-center gap-2 text-sm">
         <Switch
           checked={excludeAmbiguous}
           onChange={setExcludeAmbiguous}

@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "check": "concurrently --names \"lint,typecheck,format\" --prefix-colors \"yellow,blue,green\" \"bun run lint\" \"bun run typecheck\" \"bun run format:check\"",
+    "format:write": "prettier --write \"**/*.{ts,tsx,js,jsx,mdx,html,css}\" --cache",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mdx,html,css}\" --cache",
     "lint": "oxlint",
+    "typecheck": "tsc --noEmit",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -27,7 +31,7 @@
     "jwt-decode": "^4.0.0",
     "marked": "^18.0.13",
     "papaparse": "^5.7.0",
-    "prettier": "^3.9.6",
+    "prettier": "^3.9.8",
     "punycode": "^2.3.1",
     "qrcode": "^1.5.4",
     "react": "^19.3.0",
@@ -52,7 +56,9 @@
     "@types/react-dom": "^19.3.0",
     "@types/spark-md5": "^3.0.5",
     "@vitejs/plugin-react": "^6.1.1",
+    "concurrently": "^10.0.5",
     "oxlint": "^1.83.0",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.3",
     "vite": "^8.3.0",

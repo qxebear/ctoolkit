@@ -60,11 +60,11 @@ export function RegexTester(): React.JSX.Element {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium text-on-surface-variant">
+        <span className="text-on-surface-variant text-sm font-medium">
           Pattern
         </span>
         <div
-          className="flex items-center gap-2 rounded-full bg-surface-container-low border border-outline-variant px-4"
+          className="bg-surface-container-low border-outline-variant flex items-center gap-2 rounded-full border px-4"
           style={{ height: "var(--control-h)" }}
         >
           <span className="text-on-surface-variant">/</span>
@@ -80,7 +80,7 @@ export function RegexTester(): React.JSX.Element {
           {FLAG_OPTIONS.map((f) => (
             <label
               key={f.id}
-              className="flex items-center gap-1.5 text-xs text-on-surface-variant"
+              className="text-on-surface-variant flex items-center gap-1.5 text-xs"
             >
               <input
                 type="checkbox"
@@ -94,7 +94,7 @@ export function RegexTester(): React.JSX.Element {
       </div>
 
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium text-on-surface-variant">
+        <span className="text-on-surface-variant text-sm font-medium">
           Test string
         </span>
         <TextArea
@@ -106,22 +106,22 @@ export function RegexTester(): React.JSX.Element {
       </div>
 
       {error ? (
-        <div className="flex items-start gap-2 rounded-md border border-error/40 bg-error-container/40 p-4 text-sm text-on-error-container">
-          <Icon name="error" size={20} className="shrink-0 mt-0.5" />
+        <div className="border-error/40 bg-error-container/40 text-on-error-container flex items-start gap-2 rounded-md border p-4 text-sm">
+          <Icon name="error" size={20} className="mt-0.5 shrink-0" />
           <span>{error}</span>
         </div>
       ) : (
         <>
           <div className="flex flex-col gap-2">
-            <span className="text-sm font-medium text-on-surface-variant">
+            <span className="text-on-surface-variant text-sm font-medium">
               Highlighted matches ({matches.length})
             </span>
-            <div className="rounded-md border border-outline-variant bg-surface-container-low p-4 text-sm leading-relaxed whitespace-pre-wrap break-words">
+            <div className="border-outline-variant bg-surface-container-low rounded-md border p-4 text-sm leading-relaxed break-words whitespace-pre-wrap">
               {highlighted.map((p, i) =>
                 p.isMatch ? (
                   <mark
                     key={i}
-                    className="rounded bg-secondary-container text-on-secondary-container px-0.5"
+                    className="bg-secondary-container text-on-secondary-container rounded px-0.5"
                   >
                     {p.text}
                   </mark>
@@ -134,21 +134,21 @@ export function RegexTester(): React.JSX.Element {
 
           {matches.length > 0 ? (
             <div className="flex flex-col gap-2">
-              <span className="text-sm font-medium text-on-surface-variant">
+              <span className="text-on-surface-variant text-sm font-medium">
                 Match details
               </span>
-              <div className="flex flex-col gap-2 max-h-64 overflow-auto">
+              <div className="flex max-h-64 flex-col gap-2 overflow-auto">
                 {matches.map((m, i) => (
                   <Surface
                     key={i}
                     tone="low"
-                    className="border border-outline-variant p-3 text-sm"
+                    className="border-outline-variant border p-3 text-sm"
                   >
-                    <div className="font-mono text-on-surface">
+                    <div className="text-on-surface font-mono">
                       Match {i + 1}: "{m[0]}" at index {m.index}
                     </div>
                     {m.length > 1 ? (
-                      <div className="mt-1 text-xs text-on-surface-variant font-mono">
+                      <div className="text-on-surface-variant mt-1 font-mono text-xs">
                         Groups:{" "}
                         {m
                           .slice(1)

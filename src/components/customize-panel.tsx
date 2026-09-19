@@ -1,12 +1,8 @@
 import { createPortal } from "react-dom";
 import { Icon } from "./icon";
 import { IconButton } from "./button";
-import {
-  useTheme,
-  ColorMode,
-  Density,
-  FontChoice,
-} from "@/theme/theme-context";
+import { useTheme } from "@/theme/theme-store";
+import { ColorMode, Density, FontChoice } from "@/theme/theme-types";
 import { PRESET_ACCENTS } from "@/theme/dynamic-color";
 
 const MODE_OPTIONS: { id: ColorMode; label: string; icon: string }[] = [
@@ -42,16 +38,16 @@ export function CustomizePanel({
       aria-modal="true"
       aria-label="Customize appearance"
     >
-      <div className="absolute inset-0 bg-scrim/40" onClick={onClose} />
-      <div className="absolute right-0 top-0 h-full w-full max-w-sm bg-surface-container-low shadow-2xl overflow-y-auto animate-rise-in">
-        <div className="flex items-center justify-between border-b border-outline-variant px-5 py-4">
-          <h2 className="text-lg font-semibold text-on-surface">Customize</h2>
+      <div className="bg-scrim/40 absolute inset-0" onClick={onClose} />
+      <div className="bg-surface-container-low animate-rise-in absolute top-0 right-0 h-full w-full max-w-sm overflow-y-auto shadow-2xl">
+        <div className="border-outline-variant flex items-center justify-between border-b px-5 py-4">
+          <h2 className="text-on-surface text-lg font-semibold">Customize</h2>
           <IconButton icon="close" label="Close" onClick={onClose} />
         </div>
 
         <div className="flex flex-col gap-8 p-5">
           <section>
-            <h3 className="mb-3 text-sm font-medium text-on-surface-variant">
+            <h3 className="text-on-surface-variant mb-3 text-sm font-medium">
               Appearance
             </h3>
             <div className="grid grid-cols-3 gap-2">
@@ -59,8 +55,7 @@ export function CustomizePanel({
                 <button
                   key={m.id}
                   onClick={() => theme.setMode(m.id)}
-                  className={`flex flex-col items-center gap-1.5 rounded-xl py-3 text-xs transition-colors cursor-pointer
-                    ${theme.mode === m.id ? "bg-secondary-container text-on-secondary-container" : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"}`}
+                  className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-xl py-3 text-xs transition-colors ${theme.mode === m.id ? "bg-secondary-container text-on-secondary-container" : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"}`}
                 >
                   <Icon name={m.icon} size={22} />
                   {m.label}
@@ -70,7 +65,7 @@ export function CustomizePanel({
           </section>
 
           <section>
-            <h3 className="mb-3 text-sm font-medium text-on-surface-variant">
+            <h3 className="text-on-surface-variant mb-3 text-sm font-medium">
               Accent color
             </h3>
             <div className="flex flex-wrap gap-3">
@@ -80,7 +75,7 @@ export function CustomizePanel({
                   onClick={() => theme.setAccent(a.hex)}
                   aria-label={a.name}
                   title={a.name}
-                  className="h-10 w-10 rounded-full ring-offset-2 ring-offset-surface-container-low transition-all cursor-pointer"
+                  className="ring-offset-surface-container-low h-10 w-10 cursor-pointer rounded-full ring-offset-2 transition-all"
                   style={{
                     backgroundColor: a.hex,
                     outline:
@@ -89,7 +84,7 @@ export function CustomizePanel({
                   }}
                 />
               ))}
-              <label className="relative h-10 w-10 rounded-full overflow-hidden border-2 border-dashed border-outline cursor-pointer flex items-center justify-center">
+              <label className="border-outline relative flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-dashed">
                 <Icon
                   name="colorize"
                   size={18}
@@ -99,14 +94,14 @@ export function CustomizePanel({
                   type="color"
                   value={theme.accent}
                   onChange={(e) => theme.setAccent(e.target.value)}
-                  className="absolute inset-0 opacity-0 cursor-pointer"
+                  className="absolute inset-0 cursor-pointer opacity-0"
                 />
               </label>
             </div>
           </section>
 
           <section>
-            <h3 className="mb-3 text-sm font-medium text-on-surface-variant">
+            <h3 className="text-on-surface-variant mb-3 text-sm font-medium">
               Density
             </h3>
             <div className="grid grid-cols-3 gap-2">
@@ -114,8 +109,7 @@ export function CustomizePanel({
                 <button
                   key={d.id}
                   onClick={() => theme.setDensity(d.id)}
-                  className={`rounded-xl py-2.5 text-xs transition-colors cursor-pointer
-                    ${theme.density === d.id ? "bg-secondary-container text-on-secondary-container" : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"}`}
+                  className={`cursor-pointer rounded-xl py-2.5 text-xs transition-colors ${theme.density === d.id ? "bg-secondary-container text-on-secondary-container" : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"}`}
                 >
                   {d.label}
                 </button>
@@ -124,7 +118,7 @@ export function CustomizePanel({
           </section>
 
           <section>
-            <h3 className="mb-3 text-sm font-medium text-on-surface-variant">
+            <h3 className="text-on-surface-variant mb-3 text-sm font-medium">
               Font
             </h3>
             <div className="flex flex-col gap-2">
@@ -132,8 +126,7 @@ export function CustomizePanel({
                 <button
                   key={f.id}
                   onClick={() => theme.setFont(f.id)}
-                  className={`flex items-center justify-between rounded-xl px-4 py-2.5 text-sm transition-colors cursor-pointer ${f.sample}
-                    ${theme.font === f.id ? "bg-secondary-container text-on-secondary-container" : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"}`}
+                  className={`flex cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-sm transition-colors ${f.sample} ${theme.font === f.id ? "bg-secondary-container text-on-secondary-container" : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"}`}
                 >
                   {f.label}
                   <span className="text-xs opacity-70">
@@ -146,7 +139,7 @@ export function CustomizePanel({
 
           <button
             onClick={theme.reset}
-            className="self-start text-sm text-primary hover:underline cursor-pointer"
+            className="text-primary cursor-pointer self-start text-sm hover:underline"
           >
             Reset to defaults
           </button>

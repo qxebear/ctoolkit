@@ -4,7 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { Icon } from "./icon";
 import { searchTools } from "@/lib/search";
 import { ALL_TOOLS } from "@/lib/tool-registry";
-import { useTheme, ColorMode } from "@/theme/theme-context";
+import { useTheme } from "@/theme/theme-store";
+import { ColorMode } from "@/theme/theme-types";
 
 type Action = {
   id: string;
@@ -13,25 +14,6 @@ type Action = {
   hint?: string;
   run: () => void;
 };
-
-export function useCommandPalette(): {
-  open: boolean;
-  setOpen: (v: boolean) => void;
-} {
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    function handler(e: KeyboardEvent): void {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen((o) => !o);
-      }
-      if (e.key === "Escape") setOpen(false);
-    }
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, []);
-  return { open, setOpen };
-}
 
 export function CommandPalette({
   open,
@@ -46,13 +28,12 @@ export function CommandPalette({
   const theme = useTheme();
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // The parent only mounts this component while `open` is true (see top-nav.tsx /
+  // not-found.tsx), so every mount is already a fresh palette — query and activeIndex
+  // start clean via their initial state above, with no reset-on-reopen effect needed.
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setActiveIndex(0);
-      requestAnimationFrame(() => inputRef.current?.focus());
-    }
-  }, [open]);
+    requestAnimationFrame(() => inputRef.current?.focus());
+  }, []);
 
   const baseActions: Action[] = useMemo(
     () => [
@@ -122,16 +103,16 @@ export function CommandPalette({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4"
+      className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-24"
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="absolute inset-0 bg-scrim/50 backdrop-blur-sm animate-[fade-in_0.15s_ease]"
+        className="bg-scrim/50 absolute inset-0 animate-[fade-in_0.15s_ease] backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-xl rounded-2xl bg-surface-container-high shadow-2xl overflow-hidden animate-rise-in">
-        <div className="flex items-center gap-3 border-b border-outline-variant px-4">
+      <div className="bg-surface-container-high animate-rise-in relative w-full max-w-xl overflow-hidden rounded-2xl shadow-2xl">
+        <div className="border-outline-variant flex items-center gap-3 border-b px-4">
           <Icon name="search" className="text-on-surface-variant" />
           <input
             ref={inputRef}
@@ -142,15 +123,15 @@ export function CommandPalette({
             }}
             onKeyDown={handleKeyDown}
             placeholder="Search tools or type a command…"
-            className="flex-1 bg-transparent py-4 text-base outline-none placeholder:text-on-surface-variant/60"
+            className="placeholder:text-on-surface-variant/60 flex-1 bg-transparent py-4 text-base outline-none"
           />
-          <kbd className="rounded border border-outline-variant px-1.5 py-0.5 text-xs text-on-surface-variant">
+          <kbd className="border-outline-variant text-on-surface-variant rounded border px-1.5 py-0.5 text-xs">
             Esc
           </kbd>
         </div>
         <div className="max-h-96 overflow-y-auto p-2">
           {items.length === 0 ? (
-            <p className="px-3 py-6 text-center text-sm text-on-surface-variant">
+            <p className="text-on-surface-variant px-3 py-6 text-center text-sm">
               No matching tools.
             </p>
           ) : (
@@ -162,13 +143,12 @@ export function CommandPalette({
                   item.run();
                   onClose();
                 }}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer
-                  ${i === activeIndex ? "bg-secondary-container text-on-secondary-container" : "text-on-surface hover:bg-surface-container-highest"}`}
+                className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${i === activeIndex ? "bg-secondary-container text-on-secondary-container" : "text-on-surface hover:bg-surface-container-highest"}`}
               >
                 <Icon name={item.icon} size={20} />
                 <span className="flex-1 text-sm">{item.label}</span>
                 {item.hint ? (
-                  <span className="text-xs text-on-surface-variant">
+                  <span className="text-on-surface-variant text-xs">
                     {item.hint}
                   </span>
                 ) : null}

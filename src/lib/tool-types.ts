@@ -1,37 +1,37 @@
-import type { ComponentType } from 'react'
+import type { ComponentType } from "react";
 
 export type ToolFaq = {
-  question: string
-  answer: string
-}
+  question: string;
+  answer: string;
+};
 
 export type ToolMeta = {
   /** URL-safe id, unique across the whole registry. Used in the /tools/:section/:tool route. */
-  id: string
+  id: string;
   /** Short name shown in nav, search results, recent list, command palette. */
-  name: string
+  name: string;
   /** One-line description shown in cards / search results. */
-  shortDescription: string
+  shortDescription: string;
   /** Longer description shown at the top of the tool page. */
-  longDescription: string
+  longDescription: string;
   /** Material Symbols icon name (outlined style). */
-  icon: string
+  icon: string;
   /** Extra search keywords that don't appear in the name/description. */
-  keywords?: string[]
+  keywords?: string[];
   /** Step-by-step usage instructions shown on the tool page. */
-  howToUse: string[]
+  howToUse: string[];
   /** Bullet list of feature highlights shown on the tool page. */
-  features: string[]
+  features: string[];
   /** Collapsible FAQ entries shown on the tool page. */
-  faqs: ToolFaq[]
+  faqs: ToolFaq[];
   /** Lazy-loaded component that renders the actual tool UI. */
-  Component: ComponentType
-}
+  Component: ComponentType;
+};
 
 export type ToolSection = {
-  id: string
-  name: string
-  description: string
-  icon: string
-  tools: ToolMeta[]
-}
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  tools: ToolMeta[];
+};
