@@ -19,7 +19,7 @@ device.
 - **vite-plugin-pwa** for the manifest + service worker / offline caching
 - **React Router 7** for routing
 - Per-tool libraries where it mattered for correctness: Prettier (standalone), Terser,
-  clean-css, html-minifier-terser, marked + DOMPurify, qrcode, jsQR, culori, date-fns,
+  Lightning CSS, minify-html, marked + DOMPurify, qrcode, jsQR, culori, date-fns,
   jsonpath-plus, PapaParse, JSZip, spark-md5, punycode, diff
 
 ## Getting started
