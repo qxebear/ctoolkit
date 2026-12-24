@@ -96,7 +96,11 @@ export function JwtDecoder(): React.JSX.Element {
   }, [verifyKey, algName, parts, secret]);
 
   const verifyStatus:
-    "idle" | "valid" | "invalid" | "unsupported" | "checking" = !verifyKey
+    | "idle"
+    | "valid"
+    | "invalid"
+    | "unsupported"
+    | "checking" = !verifyKey
     ? "idle"
     : !algName
       ? "unsupported"

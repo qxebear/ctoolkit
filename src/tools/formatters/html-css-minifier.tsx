@@ -30,21 +30,27 @@ export function HtmlCssMinifier(): React.JSX.Element {
     setError(null);
     try {
       if (lang === "css") {
-        const CleanCSS = (await import("clean-css")).default;
-        const result = new CleanCSS({ level: 2 }).minify(input);
-        if (result.errors.length > 0) throw new Error(result.errors.join("\n"));
-        setOutput(result.styles);
-      } else {
-        const { minify: htmlMinify } = await import("html-minifier-terser");
-        const result = await htmlMinify(input, {
-          collapseWhitespace: true,
-          removeComments: true,
-          minifyCSS: true,
-          minifyJS: true,
-          removeAttributeQuotes: false,
-          conservativeCollapse: false,
+        const { default: init, transform } = await import("lightningcss-wasm");
+        await init();
+
+        const result = transform({
+          filename: "style.css",
+          code: new TextEncoder().encode(input),
+          minify: true,
         });
-        setOutput(result);
+
+        setOutput(new TextDecoder().decode(result.code));
+      } else {
+        const { minify: htmlMinify } = await import("@minify-html/wasm");
+
+        const result = htmlMinify(new TextEncoder().encode(input), {
+          keep_comments: false,
+          keep_closing_tags: true,
+          minify_css: true,
+          minify_js: true,
+        });
+
+        setOutput(new TextDecoder().decode(result));
       }
     } catch (err) {
       setError(

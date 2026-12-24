@@ -129,7 +129,7 @@ export const SECTIONS: ToolSection[] = [
         ],
         features: [
           "Collapses whitespace and removes comments",
-          "Optimizes CSS with clean-css (level 2)",
+          "Optimizes CSS with Lightning CSS",
           "Shows size reduction percentage",
         ],
         faqs: [],
